@@ -1,0 +1,11 @@
+{
+  "name": "shopping-cart-system",
+  "version": "1.0.0",
+  "description": "Shopping Cart Refactoring Project",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js"
+  },
+  "author": "Student",
+  "license": "MIT"
+}

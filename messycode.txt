@@ -1,0 +1,246 @@
+SHOPPING CART SYSTEM - VERSION 1 (MESSY CODE)
+
+## OVERVIEW
+
+This is the initial version of the Shopping Cart System.
+ It was intentionally written in a poor way to demonstrate common code smells and software design problems.
+  The purpose of this version is to serve as the starting point for refactoring.
+
+## SOURCE CODE
+
+let items = [];
+
+function addItem(name, quantity, price) {
+items.push({
+n: name,
+q: quantity,
+p: price
+});
+}
+
+function display() {
+
+```
+let total = 0;
+
+for(let i = 0; i < items.length; i++) {
+
+    console.log(
+        items[i].n +
+        " x " +
+        items[i].q +
+        " = " +
+        (items[i].q * items[i].p)
+    );
+
+    total += items[i].q * items[i].p;
+}
+
+if(total > 100) {
+    total = total - total * 0.1;
+}
+
+console.log("Total = " + total);
+```
+
+}
+
+addItem("Apple", 2, 1.5);
+addItem("Orange", 3, 2);
+
+display();
+
+## PROGRAM FLOW
+
+1. An empty array called "items" is created.
+2. The addItem() function stores products in the array.
+3. Each product contains:
+
+   * n = name
+   * q = quantity
+   * p = price
+4. The display() function:
+
+   * Loops through all products.
+   * Calculates each product subtotal.
+   * Calculates the cart total.
+   * Applies a 10% discount if total > 100.
+   * Prints the final result.
+
+## EXAMPLE EXECUTION
+
+addItem("Apple", 2, 1.5);
+addItem("Orange", 3, 2);
+
+Stored Data:
+
+[
+{ n: "Apple", q: 2, p: 1.5 },
+{ n: "Orange", q: 3, p: 2 }
+]
+
+## CALCULATIONS
+
+Apple:
+2 × 1.5 = 3
+
+Orange:
+3 × 2 = 6
+
+Total:
+3 + 6 = 9
+
+Since 9 is not greater than 100,
+no discount is applied.
+
+## OUTPUT
+
+Apple x 2 = 3
+Orange x 3 = 6
+Total = 9
+
+## CODE SMELLS IDENTIFIED
+
+1. POOR VARIABLE NAMES
+
+---
+
+The properties:
+
+n
+q
+p
+
+are difficult to understand.
+
+Better names would be:
+
+name
+quantity
+price
+
+Example:
+
+BAD:
+items[i].n
+
+GOOD:
+items[i].name
+
+---
+
+2. NO OBJECT-ORIENTED DESIGN
+
+---
+
+Products are stored as plain objects.
+
+There is no Product class.
+
+This makes the code harder to maintain and extend.
+
+---
+
+3. LONG METHOD
+
+---
+
+The display() method performs several tasks:
+
+* Displays products
+* Calculates subtotals
+* Calculates total
+* Applies discount
+* Prints result
+
+One method should not handle so many responsibilities.
+
+---
+
+4. HARDCODED BUSINESS RULE
+
+---
+
+The discount logic is directly embedded in the code:
+
+if(total > 100)
+
+If the company changes its discount policy,
+the source code must be modified.
+
+This violates the Open/Closed Principle.
+
+---
+
+5. TIGHT COUPLING
+
+---
+
+The shopping cart logic and discount logic
+are mixed together.
+
+The code cannot easily support:
+
+* Premium discounts
+* Student discounts
+* Black Friday discounts
+
+without editing existing functions.
+
+---
+
+6. GLOBAL VARIABLE
+
+---
+
+The array:
+
+let items = [];
+
+is global.
+
+Any part of the application can modify it.
+
+This can lead to bugs and unexpected behavior.
+
+---
+
+7. DIFFICULT TO EXTEND
+
+---
+
+Adding new features would require modifying
+multiple parts of the code.
+
+Examples:
+
+* Product categories
+* Brands
+* Notifications
+* Multiple discount types
+
+The code structure does not support growth.
+
+## WHY THIS VERSION IS CALLED "MESSY"
+
+This version contains several common software engineering problems:
+
+* Poor naming
+* Long methods
+* Global state
+* Hardcoded rules
+* No separation of concerns
+* Tight coupling
+* Lack of scalability
+
+## NEXT STEP
+
+In Version 2, we will refactor the application by:
+
+1. Creating Product and ShoppingCart classes.
+2. Improving naming conventions.
+3. Extracting methods.
+4. Reducing duplication.
+5. Applying clean code principles.
+
+The goal is to make the code easier to read, maintain, test, and extend.

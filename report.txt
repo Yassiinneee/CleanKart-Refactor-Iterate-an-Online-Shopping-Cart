@@ -1,0 +1,57 @@
+SHOPPING CART SYSTEM REFACTORING REPORT
+
+PROJECT GOAL
+------------
+Improve a poorly designed shopping cart system by applying refactoring techniques and design patterns.
+
+REFactoring TECHNIQUES USED
+---------------------------
+1. Extract Method
+2. Rename Variables
+3. Introduce Classes
+4. Remove Duplication
+5. Improve Readability
+6. Separation of Concerns
+
+DESIGN PATTERNS IMPLEMENTED
+---------------------------
+
+1. Strategy Pattern
+Purpose:
+Separate discount algorithms from cart logic.
+
+Advantages:
+- Flexible
+- Easy to extend
+- Open/Closed Principle
+
+2. Observer Pattern
+Purpose:
+Notify customers about price changes.
+
+Advantages:
+- Loose coupling
+- Event-driven communication
+
+3. Builder Pattern
+Purpose:
+Construct complex Product objects.
+
+Advantages:
+- Fluent syntax
+- Easier object creation
+- Cleaner constructors
+
+CLEAN CODE PRINCIPLES
+---------------------
+- DRY
+- SRP
+- Open/Closed Principle
+- Meaningful Naming
+- Small Methods
+- Maintainability
+
+FINAL RESULT
+------------
+The application evolved from a procedural implementation into a scalable, 
+object-oriented solution using modern software engineering practices.
